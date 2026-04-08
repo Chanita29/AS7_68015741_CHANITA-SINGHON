@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab 7: Bootstrap & Multimedia Workshop - ชนิตา สิงหน</title>
-
-    <!-- แก้ไขปัญหา favicon.ico 404 -->
-    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
-
+    
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts: Sarabun & Kanit -->
@@ -17,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-
+    
     <style>
         :root {
             --spu-pink: #e91e63;
@@ -35,35 +31,15 @@
             overflow-x: hidden;
         }
 
-        .font-kanit {
-            font-family: 'Kanit', sans-serif;
-        }
-
-        .text-pink {
-            color: var(--spu-pink);
-        }
-
-        .bg-soft-pink {
-            background: rgba(233, 30, 99, 0.08);
-        }
+        .font-kanit { font-family: 'Kanit', sans-serif; }
+        .text-pink { color: var(--spu-pink); }
+        .bg-soft-pink { background: rgba(233, 30, 99, 0.08); }
 
         /* --- Custom Scrollbar --- */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--spu-pink);
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--spu-pink); }
 
         /* --- Navbar --- */
         .navbar {
@@ -73,13 +49,11 @@
             transition: var(--transition-smooth);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-
         .navbar.scrolled {
             padding: 12px 0;
             background-color: rgba(0, 0, 0, 0.98) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-
         .spu-logo-text {
             color: white;
             font-weight: 700;
@@ -89,35 +63,25 @@
             margin-left: 12px;
             letter-spacing: 0.5px;
         }
-
         .nav-link {
             font-weight: 500;
             font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.7) !important;
+            color: rgba(255,255,255,0.7) !important;
             transition: var(--transition-smooth);
             margin: 0 5px;
             position: relative;
         }
-
         .nav-link::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 2px;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
             background: var(--spu-pink);
             transition: var(--transition-smooth);
             transform: translateX(-50%);
         }
-
-        .nav-link:hover {
-            color: white !important;
-        }
-
-        .nav-link:hover::after {
-            width: 70%;
-        }
+        .nav-link:hover { color: white !important; }
+        .nav-link:hover::after { width: 70%; }
 
         /* --- Hero Section --- */
         .hero-section {
@@ -129,29 +93,21 @@
             overflow: hidden;
             background: #000;
         }
-
         .hero-video {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
             transform: translate(-50%, -50%);
             object-fit: cover;
             opacity: 0.6;
             z-index: 0;
         }
-
         .hero-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(18, 18, 18, 0.9) 100%);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(18, 18, 18, 0.9) 100%);
             z-index: 1;
         }
-
         .hero-content {
             position: relative;
             z-index: 2;
@@ -160,15 +116,13 @@
             padding: 0 20px;
             max-width: 900px;
         }
-
         .hero-content h1 {
             font-size: clamp(2.5rem, 10vw, 4.5rem);
             font-weight: 800;
             margin-bottom: 24px;
             line-height: 1.2;
-            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-
         .hero-content p {
             font-size: clamp(1.1rem, 4vw, 1.4rem);
             font-weight: 300;
@@ -177,22 +131,19 @@
         }
 
         /* --- Components & Cards --- */
-        .section-padding {
-            padding: 100px 0;
-        }
-
+        .section-padding { padding: 100px 0; }
+        
         .card-premium {
             border: none;
             border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
             background: #ffffff;
             transition: var(--transition-smooth);
             overflow: hidden;
         }
-
         .card-premium:hover {
             transform: translateY(-5px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
         }
 
         .input-custom {
@@ -203,7 +154,6 @@
             transition: var(--transition-smooth);
             font-size: 1rem;
         }
-
         .input-custom:focus {
             border-color: var(--spu-pink);
             box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
@@ -220,7 +170,6 @@
             transition: var(--transition-smooth);
             box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
         }
-
         .btn-spu:hover {
             background: var(--spu-pink-hover);
             transform: translateY(-2px);
@@ -232,15 +181,14 @@
         .media-container {
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
             background: #000;
         }
-
         .audio-wrapper {
             background: #fff;
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
         /* --- Animation --- */
@@ -255,41 +203,39 @@
             opacity: 0.7;
             text-align: center;
         }
-
         @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
-            40% { transform: translateY(-10px) translateX(-50%); }
-            60% { transform: translateY(-5px) translateX(-50%); }
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
         }
 
+        /* --- Responsive Adjustments --- */
         @media (max-width: 768px) {
             .section-padding { padding: 60px 0; }
             .hero-content h1 { font-size: 2.8rem; }
             .card-premium { border-radius: 16px; }
         }
-
+        
         .social-link-item {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 45px;
             height: 45px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255,0.1);
             border-radius: 50%;
             color: white !important;
             margin: 0 8px;
             transition: var(--transition-smooth);
             text-decoration: none;
         }
-
         .social-link-item:hover {
             background: var(--spu-pink);
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+            box-shadow: 0 5px 15px rgba(233,30,99,0.4);
         }
     </style>
 </head>
-
 <body>
 
     <!-- Navigation -->
@@ -297,7 +243,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="#home">
                 <svg width="45" height="45" viewBox="0 0 100 100">
-                    <rect width="100" height="100" rx="20" fill="#e91e63" />
+                    <rect width="100" height="100" rx="20" fill="#e91e63"/>
                     <text x="50" y="65" text-anchor="middle" fill="white" font-family="Kanit" font-weight="bold" font-size="40">SPU</text>
                 </svg>
                 <span class="spu-logo-text d-none d-md-block font-kanit">SRIPATUM UNIVERSITY</span>
@@ -347,7 +293,7 @@
                         <h6 class="text-pink font-kanit fw-bold text-uppercase mb-3">Workshop 7.2</h6>
                         <h2 class="display-5 fw-bold font-kanit mb-4">แบบฟอร์ม <br> <span class="text-pink">Registration</span></h2>
                         <p class="text-muted mb-4 fs-5">ทดสอบการใช้งาน Form Controls และการเปลี่ยนจาก Checkbox เป็น Selection Dropdown ตามโจทย์ที่ได้รับมอบหมาย</p>
-
+                        
                         <div class="d-flex mb-4">
                             <div class="me-3 mt-1 text-pink"><i class="fas fa-check-circle fa-lg"></i></div>
                             <div>
@@ -417,6 +363,7 @@
                             </div>
                         </form>
 
+                        <!-- Custom Message Box -->
                         <div id="successMessage" class="mt-4 p-4 rounded-4 bg-soft-pink d-none animate__animated animate__fadeIn">
                             <div class="d-flex align-items-center">
                                 <i class="fas fa-check-circle text-pink fa-2x me-3"></i>
@@ -450,7 +397,7 @@
                             <span class="badge bg-dark">16:9 Aspect Ratio</span>
                         </div>
                         <div class="media-container ratio ratio-16x9">
-                            <video controls poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80">
+                            <video controls poster="https://via.placeholder.com/1280x720/121212/ffffff?text=Video+Poster">
                                 <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
                             </video>
                         </div>
@@ -459,6 +406,7 @@
 
                 <div class="col-lg-5">
                     <div class="d-flex flex-column gap-4 h-100">
+                        <!-- Audio Card -->
                         <div class="card-premium p-4 flex-grow-1">
                             <h5 class="mb-4 font-kanit fw-bold"><i class="fas fa-headphones text-pink me-2"></i> Audio Experience</h5>
                             <div class="audio-wrapper bg-light">
@@ -473,6 +421,7 @@
                             </div>
                         </div>
 
+                        <!-- Info Box -->
                         <div class="card-premium p-4 bg-dark text-white">
                             <h5 class="font-kanit fw-bold mb-3 text-pink">Lab Requirement 7.1</h5>
                             <ul class="small list-unstyled opacity-75">
@@ -494,7 +443,7 @@
                 <div class="col-md-6 text-center text-md-start mb-4">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
                         <svg width="35" height="35" viewBox="0 0 100 100" class="me-3">
-                            <circle cx="50" cy="50" r="50" fill="white" />
+                            <circle cx="50" cy="50" r="50" fill="white"/>
                             <text x="50" y="65" text-anchor="middle" fill="#121212" font-family="Kanit" font-weight="bold" font-size="35">SPU</text>
                         </svg>
                         <h5 class="text-white mb-0 font-kanit">Sripatum University</h5>
@@ -506,9 +455,15 @@
                     <h4 class="text-white font-kanit fw-bold mb-2">ชนิตา สิงหน</h4>
                     <p class="small mb-4">รหัสนักศึกษา: 68015741</p>
                     <div class="socials d-flex justify-content-center justify-content-md-end">
-                        <a href="#" target="_blank" class="social-link-item" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" target="_blank" class="social-link-item" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" target="_blank" class="social-link-item" title="Line"><i class="fab fa-line"></i></a>
+                        <a href="https://www.facebook.com/share/1BJpgQUjAu/?mibextid=wwXIfr" target="_blank" class="social-link-item" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/chanita_2909?igsh=MTQ0amt2NnVrdnU5ZQ%3D%3D&utm_source=qr" target="_blank" class="social-link-item" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://line.me/ti/p/isfa1JoKIW" target="_blank" class="social-link-item" title="Line">
+                            <i class="fab fa-line"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -521,10 +476,10 @@
 
     <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+    
     <script>
         // Navbar Scrolled Effect
-        window.onscroll = function () {
+        window.onscroll = function() {
             const nav = document.querySelector('.navbar');
             if (window.scrollY > 100) {
                 nav.classList.add('scrolled');
@@ -534,16 +489,20 @@
         };
 
         // Form Handling
-        document.getElementById('regForm').addEventListener('submit', function (e) {
+        document.getElementById('regForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            
             const name = document.getElementById('name').value;
             const role = document.getElementById('role').value;
             const msgBox = document.getElementById('successMessage');
             const msgContent = document.getElementById('msgContent');
 
-            if (name && role) {
+            if(name && role) {
+                // Success Scenario
                 msgContent.innerHTML = `ยินดีต้อนรับคุณ <strong>${name}</strong> คุณได้ทำการลงทะเบียนในตำแหน่ง <strong>${role}</strong> เรียบร้อยแล้ว ระบบกำลังประมวลผลข้อมูลของคุณ...`;
                 msgBox.classList.remove('d-none');
+                
+                // Scroll to result smoothly
                 msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         });
