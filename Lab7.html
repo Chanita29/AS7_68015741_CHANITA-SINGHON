@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 7 - Coding for UX/UI Full Web</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Sarabun -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --spu-blue: #0056b3;
+            --tech-orange: #e34f26;
+            --tech-blue: #1572b6;
+            --tech-yellow: #f7df1e;
+            --tech-purple: #7952b3;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #212529 !important;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            background: linear-gradient(45deg, #0d6efd, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-link {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        /* Page Section Handling */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Banner & Hero Section */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(135deg, #0056b3 0%, #00d4ff 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .tech-logos img {
+            height: 60px;
+            margin: 15px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+            transition: transform 0.3s;
+        }
+        .tech-logos img:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Video Section */
+        .video-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            background: #000;
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Form Card */
+        .custom-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .card-header-gradient {
+            background: linear-gradient(45deg, #0d6efd, #0056b3);
+            color: white;
+            padding: 20px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            padding: 40px 0;
+            margin-top: auto;
+            border-top: 1px solid #eee;
+        }
+        .spu-logo-footer {
+            max-height: 70px;
+        }
+
+        /* Q&A Style */
+        .qa-display {
+            font-size: 8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #0056b3, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. แถบเมนู (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" onclick="showPage('home')">
+                <i class="fa-solid fa-layer-group me-2"></i>Chanita Singhon
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" id="nav-home" onclick="showPage('home')">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-company" onclick="showPage('company')">ข้อมูลบริษัท</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-services" onclick="showPage('services')">บริการ (Video)</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-register" onclick="showPage('register')">ลงทะเบียน</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-about" onclick="showPage('about')">เกี่ยวกับเรา (Q&A)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <div id="content">
+
+        <!-- หน้า 1: หน้าแรก (Home) -->
+        <section id="home" class="page-section active">
+            <header class="hero-banner">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7 text-lg-start text-center">
+                            <h4 class="text-uppercase fw-bold mb-3" style="letter-spacing: 2px;">Assignment 7</h4>
+                            <h1 class="display-3 fw-bold mb-4">พื้นฐาน coding for UX/UI</h1>
+                            <p class="lead mb-5">การเรียนรู้ HTML, CSS, และ Bootstrap สำหรับการพัฒนาเว็บ</p>
+                            <div class="tech-logos">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-plain.svg" alt="" style="filter: brightness(0) invert(1);">
+                            </div>
+                        </div>
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <div class="p-4 bg-white rounded-circle d-inline-block shadow-lg">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="" class="rounded-circle" style="width: 300px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="container py-5 text-center">
+                <h2 class="mb-4">ยินดีต้อนรับสู่โปรเจกต์ UX/UI</h2>
+                <p class="text-muted w-75 mx-auto">เว็บไซต์นี้ถูกออกแบบมาเพื่อแสดงทักษะการใช้งาน Bootstrap 5 ร่วมกับ JavaScript เพื่อสร้างประสบการณ์การใช้งานที่ลื่นไหล</p>
+                <button class="btn btn-primary btn-lg px-5 mt-3 rounded-pill" onclick="showPage('company')">เริ่มต้นเรียนรู้</button>
+            </div>
+        </section>
+
+        <!-- หน้า 2: ข้อมูลบริษัท / โจทย์ (Company) -->
+        <section id="company" class="page-section">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="custom-card card bg-white">
+                            <div class="card-header-gradient">
+                                <h3 class="mb-0 text-center">รายละเอียดวิชา & โจทย์งาน</h3>
+                            </div>
+                            <div class="card-body p-4 p-lg-5">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-primary text-white rounded-circle p-3 me-3">
+                                        <i class="fa-solid fa-list-check fa-2x"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="mb-0">Assignment 7</h4>
+                                        <p class="text-muted mb-0">เป้าหมายการเรียนรู้</p>
+                                    </div>
+                                </div>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> ให้นักศึกษา เพิ่ม แถบเมนู (Navbar)</li>
+                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> ปรับเปลี่ยน Video ให้เป็น Banner</li>
+                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> สามารถใช้เครื่องมือ Generative AI เข้ามาช่วยในการตกแต่ง Code</li>
+                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> เพิ่มปุ่ม Play และ Pause ในส่วนของ Video</li>
+                                </ul>
+                                <div class="alert alert-info border-0 shadow-sm">
+                                    <strong>หมายเหตุ:</strong> โค้ด JavaScript ต้องสามารถทำงานร่วมกับ Bootstrap ได้อย่างสมบูรณ์
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- หน้า 3: บริการ / วิดีโอ (Services) -->
+        <section id="services" class="page-section">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">ส่วนของการแสดงผลวิดีโอ (Banner)</h2>
+                    <p class="text-muted">ทดสอบระบบควบคุมวิดีโอด้วย JavaScript</p>
+                </div>
+                <div class="video-container">
+                    <video id="bannerVideo" muted loop playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-clouds-and-blue-sky-background-2035-large.mp4" type="video/mp4">
+                        Browser ของคุณไม่รองรับวิดีโอ
+                    </video>
+                </div>
+                <div class="text-center mt-4">
+                    <div class="bg-white p-3 d-inline-block rounded-pill shadow-sm border">
+                        <button class="btn btn-warning btn-lg px-4 rounded-pill me-2" onclick="handleVideo('play')">
+                            <i class="fa-solid fa-play me-2"></i>Play
+                        </button>
+                        <button class="btn btn-danger btn-lg px-4 rounded-pill" onclick="handleVideo('pause')">
+                            <i class="fa-solid fa-pause me-2"></i>Pause
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- หน้า 4: ลงทะเบียน (Register) -->
+        <section id="register" class="page-section">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-7">
+                        <div class="custom-card card">
+                            <div class="card-header-gradient text-center">
+                                <h3 class="mb-0">แบบฟอร์มลงทะเบียน</h3>
+                                <p class="small mb-0 opacity-75">กรุณากรอกข้อมูลส่วนตัวของท่าน</p>
+                            </div>
+                            <div class="card-body p-4 p-lg-5">
+                                <form id="regForm" novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label">ชื่อ-นามสกุล</label>
+                                        <input type="text" class="form-control" placeholder="กรุณากรอกชื่อ-นามสกุล" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">อีเมล</label>
+                                        <input type="email" class="form-control" placeholder="example@domain.com" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">รหัสผ่าน</label>
+                                        <input type="password" class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">เพศ</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="gender" id="m" value="male" required>
+                                            <label class="form-check-label" for="m">ชาย</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="gender" id="f" value="female">
+                                            <label class="form-check-label" for="f">หญิง</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label">ตำแหน่ง</label>
+                                        <select class="form-select" required>
+                                            <option selected disabled value="">Please select a position</option>
+                                            <option>UX/UI Designer</option>
+                                            <option>Frontend Developer</option>
+                                            <option>System Analyst</option>
+                                        </select>
+                                    </div>
+                                    <div class="d-grid gap-2 d-md-flex">
+                                        <button type="submit" class="btn btn-primary btn-lg flex-fill">ลงทะเบียน</button>
+                                        <button type="reset" class="btn btn-light btn-lg border px-4">ล้างข้อมูล</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- หน้า 5: เกี่ยวกับเรา (About / Q&A) -->
+        <section id="about" class="page-section">
+            <div class="container py-5 text-center">
+                <div class="qa-display mb-4">Q&A</div>
+                <h2 class="mb-4 fw-bold">มีข้อสงสัยหรือไม่?</h2>
+                <p class="text-muted mb-5">เราพร้อมตอบทุกคำถามเกี่ยวกับการพัฒนาเว็บไซต์และ UX/UI</p>
+                <div class="row text-start justify-content-center">
+                    <div class="col-md-8">
+                        <div class="accordion" id="faq">
+                            <div class="accordion-item mb-3 border rounded">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                        ทำไมต้องใช้ Bootstrap 5?
+                                    </button>
+                                </h2>
+                                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                                    <div class="accordion-body text-muted">
+                                        เพราะเป็น Framework ที่ช่วยให้การเขียน CSS รวดเร็วขึ้น และรองรับการทำ Responsive ได้อย่างมีประสิทธิภาพครับ
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item mb-3 border rounded">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                        JavaScript สำคัญอย่างไรในงาน UX/UI?
+                                    </button>
+                                </h2>
+                                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                                    <div class="accordion-body text-muted">
+                                        ช่วยเพิ่ม Interaction กับผู้ใช้ เช่น การควบคุมวิดีโอ หรือการสลับหน้าเว็บแบบไร้รอยต่อครับ
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ส่วนล่างสุด: โลโก้ SPU -->
+    <footer>
+        <div class="container text-center">
+            <div class="mb-3">
+                <img src="https://www.spu.ac.th/uploads/contents/20230217143922.png" alt="" class="spu-logo-footer">
+            </div>
+            <h5 class="fw-bold text-primary mb-1">คณะเทคโนโลยีสารสนเทศ</h5>
+            <p class="text-muted mb-0">School of Information Technology | Sripatum University</p>
+            <div class="mt-4 pt-3 border-top">
+                <p class="small text-secondary">&copy; 2026 Project by Chanita Singhon. จัดทำเพื่อการศึกษาเท่านั้น</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ระบบจัดการหน้า
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ระบบวิดีโอ (ป้องกัน AbortError)
+        const video = document.getElementById('bannerVideo');
+        let playPromise;
+
+        function handleVideo(action) {
+            if (action === 'play') {
+                playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {});
+                }
+            } else if (action === 'pause') {
+                if (playPromise !== undefined) {
+                    playPromise.then(() => { video.pause(); }).catch(() => { video.pause(); });
+                } else {
+                    video.pause();
+                }
+            }
+        }
+
+        // ตั้งค่าหน้าแรกตอนโหลด
+        window.onload = () => {
+<Question ID="1" Shortcut="Q1" Order="" ElementType="question" QuestionType="numeric" Anonymity="1" AllowDK="1" Decimals="0" Translated="0" >
+<LongCaption>showPage('home');</LongCaption>
+<Routings>
+</Routings>
+</Question>
+
+            handleVideo('play');
+        };
+    </script>
+</body>
+</html>
