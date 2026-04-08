@@ -1,410 +1,552 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment 7 - Coding for UX/UI Full Web</title>
-    
-    <!-- Bootstrap 5 CSS -->
+    <title>Lab 7: Bootstrap & Multimedia Workshop - ชนิตา สิงหน</title>
+
+    <!-- แก้ไขปัญหา favicon.ico 404 -->
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+    <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Fonts: Sarabun -->
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
+    <!-- Google Fonts: Sarabun & Kanit -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
     <style>
         :root {
-            --primary-color: #0d6efd;
-            --spu-blue: #0056b3;
-            --tech-orange: #e34f26;
-            --tech-blue: #1572b6;
-            --tech-yellow: #f7df1e;
-            --tech-purple: #7952b3;
+            --spu-pink: #e91e63;
+            --spu-pink-hover: #c2185b;
+            --spu-dark: #121212;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
         body {
             font-family: 'Sarabun', sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
-        /* Navbar Customization */
+        .font-kanit {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        .text-pink {
+            color: var(--spu-pink);
+        }
+
+        .bg-soft-pink {
+            background: rgba(233, 30, 99, 0.08);
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--spu-pink);
+        }
+
+        /* --- Navbar --- */
         .navbar {
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            background-color: #212529 !important;
-        }
-        .navbar-brand {
-            font-weight: 700;
-            background: linear-gradient(45deg, #0d6efd, #00d4ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-link {
-            cursor: pointer;
-            transition: color 0.3s;
+            backdrop-filter: blur(12px);
+            background-color: rgba(18, 18, 18, 0.85) !important;
+            padding: 20px 0;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Page Section Handling */
-        .page-section {
-            display: none;
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        .page-section.active {
-            display: block;
+        .navbar.scrolled {
+            padding: 12px 0;
+            background-color: rgba(0, 0, 0, 0.98) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Banner & Hero Section */
-        .hero-banner {
-            position: relative;
-            background: linear-gradient(135deg, #0056b3 0%, #00d4ff 100%);
+        .spu-logo-text {
             color: white;
-            padding: 100px 0;
-            text-align: center;
-            overflow: hidden;
-        }
-        .tech-logos img {
-            height: 60px;
-            margin: 15px;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
-            transition: transform 0.3s;
-        }
-        .tech-logos img:hover {
-            transform: translateY(-10px);
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-left: 2px solid var(--spu-pink);
+            padding-left: 12px;
+            margin-left: 12px;
+            letter-spacing: 0.5px;
         }
 
-        /* Video Section */
-        .video-container {
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7) !important;
+            transition: var(--transition-smooth);
+            margin: 0 5px;
             position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-            border-radius: 20px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--spu-pink);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
             background: #000;
         }
-        video {
-            width: 100%;
-            display: block;
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0.6;
+            z-index: 0;
         }
 
-        /* Form Card */
-        .custom-card {
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(18, 18, 18, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            font-weight: 300;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        /* --- Components & Cards --- */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .card-premium {
             border: none;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+            transition: var(--transition-smooth);
             overflow: hidden;
         }
-        .card-header-gradient {
-            background: linear-gradient(45deg, #0d6efd, #0056b3);
+
+        .card-premium:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-custom {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 2px solid #edf2f7;
+            background-color: #f8fafc;
+            transition: var(--transition-smooth);
+            font-size: 1rem;
+        }
+
+        .input-custom:focus {
+            border-color: var(--spu-pink);
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+            background-color: #fff;
+        }
+
+        .btn-spu {
+            background: var(--spu-pink);
             color: white;
-            padding: 20px;
+            padding: 16px 32px;
+            border-radius: 14px;
+            font-weight: 600;
             border: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
         }
 
-        /* Footer */
-        footer {
-            background-color: white;
-            padding: 40px 0;
-            margin-top: auto;
-            border-top: 1px solid #eee;
-        }
-        .spu-logo-footer {
-            max-height: 70px;
+        .btn-spu:hover {
+            background: var(--spu-pink-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+            color: white;
         }
 
-        /* Q&A Style */
-        .qa-display {
-            font-size: 8rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, #0056b3, #00d4ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* --- Multimedia --- */
+        .media-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            background: #000;
+        }
+
+        .audio-wrapper {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Animation --- */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            animation: bounce 2s infinite;
+            color: white;
+            opacity: 0.7;
             text-align: center;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 60px 0; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .card-premium { border-radius: 16px; }
+        }
+
+        .social-link-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white !important;
+            margin: 0 8px;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .social-link-item:hover {
+            background: var(--spu-pink);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
         }
     </style>
 </head>
+
 <body>
 
-    <!-- 1. แถบเมนู (Navbar) -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" onclick="showPage('home')">
-                <i class="fa-solid fa-layer-group me-2"></i>Chanita Singhon
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <svg width="45" height="45" viewBox="0 0 100 100">
+                    <rect width="100" height="100" rx="20" fill="#e91e63" />
+                    <text x="50" y="65" text-anchor="middle" fill="white" font-family="Kanit" font-weight="bold" font-size="40">SPU</text>
+                </svg>
+                <span class="spu-logo-text d-none d-md-block font-kanit">SRIPATUM UNIVERSITY</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-white"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" id="nav-home" onclick="showPage('home')">หน้าแรก</a></li>
-                    <li class="nav-item"><a class="nav-link" id="nav-company" onclick="showPage('company')">ข้อมูลบริษัท</a></li>
-                    <li class="nav-item"><a class="nav-link" id="nav-services" onclick="showPage('services')">บริการ (Video)</a></li>
-                    <li class="nav-item"><a class="nav-link" id="nav-register" onclick="showPage('register')">ลงทะเบียน</a></li>
-                    <li class="nav-item"><a class="nav-link" id="nav-about" onclick="showPage('about')">เกี่ยวกับเรา (Q&A)</a></li>
+                <ul class="navbar-nav ms-auto font-kanit">
+                    <li class="nav-item"><a class="nav-link" href="#home">หน้าหลัก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#register">ลงทะเบียน</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#multimedia">มัลติมีเดีย</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Content Sections -->
-    <div id="content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge rounded-pill bg-soft-pink text-pink px-4 py-2 mb-3 animate__animated animate__fadeIn">IT-SPU Laboratory</span>
+            <h1 class="font-kanit animate__animated animate__fadeInUp">นางสาวชนิตา สิงหน</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">
+                คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม <br>
+                Workshop Lab 7: การพัฒนาเว็บไซต์ด้วย Bootstrap 5 และระบบมัลติมีเดีย
+            </p>
+            <div class="animate__animated animate__zoomIn animate__delay-2s">
+                <a href="#register" class="btn btn-spu px-5 btn-lg">ลงทะเบียนตอนนี้ <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <small class="d-block mb-1">Scroll</small>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
 
-        <!-- หน้า 1: หน้าแรก (Home) -->
-        <section id="home" class="page-section active">
-            <header class="hero-banner">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-lg-7 text-lg-start text-center">
-                            <h4 class="text-uppercase fw-bold mb-3" style="letter-spacing: 2px;">Assignment 7</h4>
-                            <h1 class="display-3 fw-bold mb-4">พื้นฐาน coding for UX/UI</h1>
-                            <p class="lead mb-5">การเรียนรู้ HTML, CSS, และ Bootstrap สำหรับการพัฒนาเว็บ</p>
-                            <div class="tech-logos">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-plain.svg" alt="" style="filter: brightness(0) invert(1);">
+    <!-- Registration Section -->
+    <section class="section-padding" id="register">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0">
+                    <div class="pe-lg-5">
+                        <h6 class="text-pink font-kanit fw-bold text-uppercase mb-3">Workshop 7.2</h6>
+                        <h2 class="display-5 fw-bold font-kanit mb-4">แบบฟอร์ม <br> <span class="text-pink">Registration</span></h2>
+                        <p class="text-muted mb-4 fs-5">ทดสอบการใช้งาน Form Controls และการเปลี่ยนจาก Checkbox เป็น Selection Dropdown ตามโจทย์ที่ได้รับมอบหมาย</p>
+
+                        <div class="d-flex mb-4">
+                            <div class="me-3 mt-1 text-pink"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Responsive Design</h6>
+                                <p class="small text-muted mb-0">โครงสร้างยืดหยุ่นรองรับทุกขนาดหน้าจอ</p>
                             </div>
                         </div>
-                        <div class="col-lg-5 d-none d-lg-block">
-                            <div class="p-4 bg-white rounded-circle d-inline-block shadow-lg">
-                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="" class="rounded-circle" style="width: 300px;">
+                        <div class="d-flex mb-4">
+                            <div class="me-3 mt-1 text-pink"><i class="fas fa-check-circle fa-lg"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Clean Interaction</h6>
+                                <p class="small text-muted mb-0">UI ที่เน้นความเรียบง่ายและใช้งานสะดวก</p>
                             </div>
                         </div>
                     </div>
                 </div>
-            </header>
-            <div class="container py-5 text-center">
-                <h2 class="mb-4">ยินดีต้อนรับสู่โปรเจกต์ UX/UI</h2>
-                <p class="text-muted w-75 mx-auto">เว็บไซต์นี้ถูกออกแบบมาเพื่อแสดงทักษะการใช้งาน Bootstrap 5 ร่วมกับ JavaScript เพื่อสร้างประสบการณ์การใช้งานที่ลื่นไหล</p>
-                <button class="btn btn-primary btn-lg px-5 mt-3 rounded-pill" onclick="showPage('company')">เริ่มต้นเรียนรู้</button>
-            </div>
-        </section>
 
-        <!-- หน้า 2: ข้อมูลบริษัท / โจทย์ (Company) -->
-        <section id="company" class="page-section">
-            <div class="container py-5">
-                <div class="row justify-content-center">
-                    <div class="col-md-8">
-                        <div class="custom-card card bg-white">
-                            <div class="card-header-gradient">
-                                <h3 class="mb-0 text-center">รายละเอียดวิชา & โจทย์งาน</h3>
+                <div class="col-lg-7">
+                    <div class="card card-premium p-4 p-md-5">
+                        <form id="regForm" novalidate>
+                            <div class="mb-4">
+                                <label class="form-label font-kanit fw-bold">ชื่อ-นามสกุล</label>
+                                <input type="text" id="name" class="form-control input-custom" placeholder="กรุณากรอกชื่อ-นามสกุลของคุณ" required>
                             </div>
-                            <div class="card-body p-4 p-lg-5">
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="bg-primary text-white rounded-circle p-3 me-3">
-                                        <i class="fa-solid fa-list-check fa-2x"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="mb-0">Assignment 7</h4>
-                                        <p class="text-muted mb-0">เป้าหมายการเรียนรู้</p>
-                                    </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="form-label font-kanit fw-bold">อีเมล</label>
+                                    <input type="email" id="email" class="form-control input-custom" placeholder="name@email.com" required>
                                 </div>
-                                <ul class="list-group list-group-flush mb-4">
-                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> ให้นักศึกษา เพิ่ม แถบเมนู (Navbar)</li>
-                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> ปรับเปลี่ยน Video ให้เป็น Banner</li>
-                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> สามารถใช้เครื่องมือ Generative AI เข้ามาช่วยในการตกแต่ง Code</li>
-                                    <li class="list-group-item py-3"><i class="fa-solid fa-circle-check text-success me-2"></i> เพิ่มปุ่ม Play และ Pause ในส่วนของ Video</li>
-                                </ul>
-                                <div class="alert alert-info border-0 shadow-sm">
-                                    <strong>หมายเหตุ:</strong> โค้ด JavaScript ต้องสามารถทำงานร่วมกับ Bootstrap ได้อย่างสมบูรณ์
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- หน้า 3: บริการ / วิดีโอ (Services) -->
-        <section id="services" class="page-section">
-            <div class="container py-5">
-                <div class="text-center mb-5">
-                    <h2 class="fw-bold">ส่วนของการแสดงผลวิดีโอ (Banner)</h2>
-                    <p class="text-muted">ทดสอบระบบควบคุมวิดีโอด้วย JavaScript</p>
-                </div>
-                <div class="video-container">
-                    <video id="bannerVideo" muted loop playsinline>
-                        <source src="https://assets.mixkit.co/videos/preview/mixkit-clouds-and-blue-sky-background-2035-large.mp4" type="video/mp4">
-                        Browser ของคุณไม่รองรับวิดีโอ
-                    </video>
-                </div>
-                <div class="text-center mt-4">
-                    <div class="bg-white p-3 d-inline-block rounded-pill shadow-sm border">
-                        <button class="btn btn-warning btn-lg px-4 rounded-pill me-2" onclick="handleVideo('play')">
-                            <i class="fa-solid fa-play me-2"></i>Play
-                        </button>
-                        <button class="btn btn-danger btn-lg px-4 rounded-pill" onclick="handleVideo('pause')">
-                            <i class="fa-solid fa-pause me-2"></i>Pause
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- หน้า 4: ลงทะเบียน (Register) -->
-        <section id="register" class="page-section">
-            <div class="container py-5">
-                <div class="row justify-content-center">
-                    <div class="col-md-7">
-                        <div class="custom-card card">
-                            <div class="card-header-gradient text-center">
-                                <h3 class="mb-0">แบบฟอร์มลงทะเบียน</h3>
-                                <p class="small mb-0 opacity-75">กรุณากรอกข้อมูลส่วนตัวของท่าน</p>
-                            </div>
-                            <div class="card-body p-4 p-lg-5">
-                                <form id="regForm" novalidate>
-                                    <div class="mb-3">
-                                        <label class="form-label">ชื่อ-นามสกุล</label>
-                                        <input type="text" class="form-control" placeholder="กรุณากรอกชื่อ-นามสกุล" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">อีเมล</label>
-                                        <input type="email" class="form-control" placeholder="example@domain.com" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">รหัสผ่าน</label>
-                                        <input type="password" class="form-control" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label d-block">เพศ</label>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="gender" id="m" value="male" required>
-                                            <label class="form-check-label" for="m">ชาย</label>
-                                        </div>
-                                        <div class="form-check form-check-inline">
-                                            <input class="form-check-input" type="radio" name="gender" id="f" value="female">
-                                            <label class="form-check-label" for="f">หญิง</label>
-                                        </div>
-                                    </div>
-                                    <div class="mb-4">
-                                        <label class="form-label">ตำแหน่ง</label>
-                                        <select class="form-select" required>
-                                            <option selected disabled value="">Please select a position</option>
-                                            <option>UX/UI Designer</option>
-                                            <option>Frontend Developer</option>
-                                            <option>System Analyst</option>
-                                        </select>
-                                    </div>
-                                    <div class="d-grid gap-2 d-md-flex">
-                                        <button type="submit" class="btn btn-primary btn-lg flex-fill">ลงทะเบียน</button>
-                                        <button type="reset" class="btn btn-light btn-lg border px-4">ล้างข้อมูล</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- หน้า 5: เกี่ยวกับเรา (About / Q&A) -->
-        <section id="about" class="page-section">
-            <div class="container py-5 text-center">
-                <div class="qa-display mb-4">Q&A</div>
-                <h2 class="mb-4 fw-bold">มีข้อสงสัยหรือไม่?</h2>
-                <p class="text-muted mb-5">เราพร้อมตอบทุกคำถามเกี่ยวกับการพัฒนาเว็บไซต์และ UX/UI</p>
-                <div class="row text-start justify-content-center">
-                    <div class="col-md-8">
-                        <div class="accordion" id="faq">
-                            <div class="accordion-item mb-3 border rounded">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
-                                        ทำไมต้องใช้ Bootstrap 5?
-                                    </button>
-                                </h2>
-                                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq">
-                                    <div class="accordion-body text-muted">
-                                        เพราะเป็น Framework ที่ช่วยให้การเขียน CSS รวดเร็วขึ้น และรองรับการทำ Responsive ได้อย่างมีประสิทธิภาพครับ
-                                    </div>
+                                <div class="col-md-6">
+                                    <label class="form-label font-kanit fw-bold">รหัสผ่าน</label>
+                                    <input type="password" class="form-control input-custom" placeholder="รหัสผ่านของคุณ" required>
                                 </div>
                             </div>
-                            <div class="accordion-item mb-3 border rounded">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
-                                        JavaScript สำคัญอย่างไรในงาน UX/UI?
-                                    </button>
-                                </h2>
-                                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
-                                    <div class="accordion-body text-muted">
-                                        ช่วยเพิ่ม Interaction กับผู้ใช้ เช่น การควบคุมวิดีโอ หรือการสลับหน้าเว็บแบบไร้รอยต่อครับ
-                                    </div>
+
+                            <div class="mb-4">
+                                <label class="form-label font-kanit fw-bold d-block">ระบุเพศ</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="m" value="ชาย" checked>
+                                    <label class="form-check-label" for="m">ชาย</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="gender" id="f" value="หญิง">
+                                    <label class="form-check-label" for="f">หญิง</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="form-label font-kanit fw-bold">ตำแหน่งที่ต้องการสมัคร (Dropdown)</label>
+                                <select class="form-select input-custom" id="role" required>
+                                    <option value="" selected disabled>กรุณาเลือกตำแหน่ง...</option>
+                                    <option value="Front-end Developer">Front-end Developer</option>
+                                    <option value="Back-end Developer">Back-end Developer</option>
+                                    <option value="UI/UX Designer">UI/UX Designer</option>
+                                    <option value="Data Scientist">Data Scientist</option>
+                                </select>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-sm-4">
+                                    <button type="reset" class="btn btn-light w-100 py-3 fw-bold border">Reset</button>
+                                </div>
+                                <div class="col-sm-8">
+                                    <button type="submit" class="btn btn-spu w-100 py-3">ยืนยันการลงทะเบียน</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="successMessage" class="mt-4 p-4 rounded-4 bg-soft-pink d-none animate__animated animate__fadeIn">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-pink fa-2x me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-pink font-kanit">สำเร็จ!</h6>
+                                    <p class="mb-0 small" id="msgContent"></p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </div>
-
-    <!-- ส่วนล่างสุด: โลโก้ SPU -->
-    <footer>
-        <div class="container text-center">
-            <div class="mb-3">
-                <img src="https://www.spu.ac.th/uploads/contents/20230217143922.png" alt="" class="spu-logo-footer">
+    <!-- Multimedia Showcase -->
+    <section class="section-padding bg-light" id="multimedia">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-8 text-center">
+                    <h2 class="font-kanit display-6 fw-bold mb-3">Multimedia Showcase</h2>
+                    <p class="text-muted">ทดสอบการฝังไฟล์สื่อมัลติมีเดีย (Video & Audio) ด้วยแท็ก HTML5 มาตรฐาน</p>
+                </div>
             </div>
-            <h5 class="fw-bold text-primary mb-1">คณะเทคโนโลยีสารสนเทศ</h5>
-            <p class="text-muted mb-0">School of Information Technology | Sripatum University</p>
-            <div class="mt-4 pt-3 border-top">
-                <p class="small text-secondary">&copy; 2026 Project by Chanita Singhon. จัดทำเพื่อการศึกษาเท่านั้น</p>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card-premium p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-2">
+                            <h5 class="mb-0 font-kanit fw-bold"><i class="fas fa-film text-pink me-2"></i> Video Workshop</h5>
+                            <span class="badge bg-dark">16:9 Aspect Ratio</span>
+                        </div>
+                        <div class="media-container ratio ratio-16x9">
+                            <video controls poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80">
+                                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="d-flex flex-column gap-4 h-100">
+                        <div class="card-premium p-4 flex-grow-1">
+                            <h5 class="mb-4 font-kanit fw-bold"><i class="fas fa-headphones text-pink me-2"></i> Audio Experience</h5>
+                            <div class="audio-wrapper bg-light">
+                                <p class="small text-muted mb-2">Sample Audio Track:</p>
+                                <audio controls class="w-100">
+                                    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                                    เบราว์เซอร์ของคุณไม่รองรับไฟล์เสียง
+                                </audio>
+                            </div>
+                            <div class="mt-4 alert alert-info border-0 rounded-4 small">
+                                <i class="fas fa-info-circle me-2"></i> <strong>Note:</strong> รองรับไฟล์มาตรฐาน MP3, WAV และ OGG
+                            </div>
+                        </div>
+
+                        <div class="card-premium p-4 bg-dark text-white">
+                            <h5 class="font-kanit fw-bold mb-3 text-pink">Lab Requirement 7.1</h5>
+                            <ul class="small list-unstyled opacity-75">
+                                <li class="mb-2"><i class="fas fa-check me-2"></i> ใช้งานแท็ก &lt;video&gt;</li>
+                                <li class="mb-2"><i class="fas fa-check me-2"></i> ใช้งานแท็ก &lt;audio&gt;</li>
+                                <li><i class="fas fa-check me-2"></i> จัดรูปแบบด้วย Bootstrap Grid</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-4">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
+                        <svg width="35" height="35" viewBox="0 0 100 100" class="me-3">
+                            <circle cx="50" cy="50" r="50" fill="white" />
+                            <text x="50" y="65" text-anchor="middle" fill="#121212" font-family="Kanit" font-weight="bold" font-size="35">SPU</text>
+                        </svg>
+                        <h5 class="text-white mb-0 font-kanit">Sripatum University</h5>
+                    </div>
+                    <p class="small">คณะเทคโนโลยีสารสนเทศ <br> มหาวิทยาลัยศรีปทุม กรุงเทพมหานคร</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <h6 class="text-white font-kanit mb-3">จัดทำโดย</h6>
+                    <h4 class="text-white font-kanit fw-bold mb-2">ชนิตา สิงหน</h4>
+                    <p class="small mb-4">รหัสนักศึกษา: 68015741</p>
+                    <div class="socials d-flex justify-content-center justify-content-md-end">
+                        <a href="#" target="_blank" class="social-link-item" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" class="social-link-item" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank" class="social-link-item" title="Line"><i class="fab fa-line"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center small">
+                © 2026 Chanita Singhon. Web Programming Lab Project.
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS -->
+    <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <script>
-        // ระบบจัดการหน้า
-        function showPage(pageId) {
-            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-            const activeNav = document.getElementById('nav-' + pageId);
-            if(activeNav) activeNav.classList.add('active');
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ระบบวิดีโอ (ป้องกัน AbortError)
-        const video = document.getElementById('bannerVideo');
-        let playPromise;
-
-        function handleVideo(action) {
-            if (action === 'play') {
-                playPromise = video.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {});
-                }
-            } else if (action === 'pause') {
-                if (playPromise !== undefined) {
-                    playPromise.then(() => { video.pause(); }).catch(() => { video.pause(); });
-                } else {
-                    video.pause();
-                }
+        // Navbar Scrolled Effect
+        window.onscroll = function () {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
             }
-        }
-
-        // ตั้งค่าหน้าแรกตอนโหลด
-        window.onload = () => {
-<Question ID="1" Shortcut="Q1" Order="" ElementType="question" QuestionType="numeric" Anonymity="1" AllowDK="1" Decimals="0" Translated="0" >
-<LongCaption>showPage('home');</LongCaption>
-<Routings>
-</Routings>
-</Question>
-
-            handleVideo('play');
         };
+
+        // Form Handling
+        document.getElementById('regForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const role = document.getElementById('role').value;
+            const msgBox = document.getElementById('successMessage');
+            const msgContent = document.getElementById('msgContent');
+
+            if (name && role) {
+                msgContent.innerHTML = `ยินดีต้อนรับคุณ <strong>${name}</strong> คุณได้ทำการลงทะเบียนในตำแหน่ง <strong>${role}</strong> เรียบร้อยแล้ว ระบบกำลังประมวลผลข้อมูลของคุณ...`;
+                msgBox.classList.remove('d-none');
+                msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
     </script>
 </body>
 </html>
